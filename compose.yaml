@@ -1,0 +1,39 @@
+services:
+  caddy:
+    image: caddy:2.10.2-alpine
+    container_name: caddy_lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    
+  server1:
+    build: .
+    container_name: go_server_1
+    entrypoint:
+    - NAME=server1
+    - VERSION=v1
+    - PORT=8080
+
+  server2:
+    build: .
+    container_name: go_server_2
+    entrypoint:
+    - NAME=server2
+    - VERSION=v2
+    - PORT=8080
+
+  server3:
+    build: .
+    container_name: go_server_3
+    entrypoint:
+    - NAME=server3
+    - VERSION=v3
+    - PORT=8080
+
+volumes:
+  caddy_data:
+  caddy_config:
+  
